@@ -1,0 +1,20 @@
+[Unit]
+Description=JARVIS Android Recovery v0.2 (restricted Tailscale artifact delivery)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /mnt/storage/forgefront-vault/02_PROJECTS/JARVIS_ANDROID_RECOVERY/jarvis_download_server.py
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+UMask=0077
+MemoryMax=96M
+TasksMax=20
+
+[Install]
+WantedBy=default.target

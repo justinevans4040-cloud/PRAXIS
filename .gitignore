@@ -1,0 +1,12 @@
+﻿/build/
+/*.apk
+/*.idsig
+/*.zip
+/.worktrees/
+/.superpowers/
+**/.env
+**/.env.*
+**/*secret*
+**/*keystore*
+**/node_modules/
+**/__pycache__/
