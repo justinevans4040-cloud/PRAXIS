@@ -21,7 +21,7 @@ export function protocolResponse(routes){
       try{validateInput(body,headers['content-type'])}
       catch(e){const status=e.message==='TOO_LARGE'?413:e.message==='UNSUPPORTED_MEDIA'?415:400;return {status,json:safeEnvelope({ok:false,error:{code:e.message,message:'Invalid request'}})}}
     }
-    try{return {status:200,json:safeEnvelope({data:await routes[method][path]({headers,body})})}}
+    try{return {status:200,json:safeEnvelope({data:await routes[method][path]({method,path,headers,body})})}}
     catch(e){return {status:e.status||503,json:safeEnvelope({ok:false,error:{code:e.code||'SERVICE_UNAVAILABLE',message:e.publicMessage||'Service is unavailable'}})}}
   };
 }

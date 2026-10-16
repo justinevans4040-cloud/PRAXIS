@@ -8,9 +8,10 @@ class PraxisSecurity(unittest.TestCase):
   cls.j=(ROOT/'app/src/main/java/com/forgefront/praxis/MainActivity.java').read_text(encoding='utf-8-sig')
   cls.m=(ROOT/'app/src/main/AndroidManifest.xml').read_text(encoding='utf-8-sig')
   cls.b=(ROOT/'build.ps1').read_text(encoding='utf-8-sig')
- def test_no_internet_access(self):
-  self.assertNotIn('android.permission.INTERNET',self.m)
+ def test_https_access_without_cleartext(self):
+  self.assertIn('android.permission.INTERNET',self.m)
   self.assertIn('android:usesCleartextTraffic="false"',self.m)
+  self.assertIn('HttpsURLConnection',(ROOT/'app/src/main/java/com/forgefront/praxis/GatewayClient.java').read_text(encoding='utf-8-sig'))
  def test_backup_disabled(self):self.assertIn('android:allowBackup="false"',self.m)
  def test_webview_remote_access_denied(self):
   for x in ('setAllowFileAccess(false)','setAllowContentAccess(false)','setSupportMultipleWindows(false)','shouldInterceptRequest','shouldOverrideUrlLoading'):

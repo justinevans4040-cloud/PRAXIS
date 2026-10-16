@@ -25,8 +25,9 @@ class PraxisAcceptance(unittest.TestCase):
  def test_notes_crud(self):
   for name in ('praxis.notes.v1','function saveNote(', 'function deleteNote(', 'function editNote(', 'function exportNotes('):
    self.assertIn(name,self.html)
- def test_safe_offline_boundaries(self):
-  self.assertNotIn('android.permission.INTERNET',self.manifest)
+ def test_secure_network_and_local_voice_boundaries(self):
+  self.assertIn('android.permission.INTERNET',self.manifest)
+  self.assertIn('android:usesCleartextTraffic="false"',self.manifest)
   self.assertIn('Ichabod AI',self.html)
   self.assertIn('NOT CONNECTED',self.html)
   self.assertIn('createOnDeviceSpeechRecognizer',self.java)

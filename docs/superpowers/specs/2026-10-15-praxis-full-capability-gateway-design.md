@@ -9,7 +9,7 @@
 
 PRAXIS must operate as the user's most capable personal voice-and-text assistant. It must answer through real local models and available approved agents; inspect and control the user's existing services; plan multi-step tasks; report verifiable progress; and hand off authorized missions through Titan. For every capability, the app must distinguish **available**, **connected but degraded**, **not authenticated**, **not deployed**, and **unsupported**. A service being active is not evidence its commands work.
 
-Preserve PRAXIS's existing functioning UI, command controls, local note data, and signing identity for future v0.3 upgrades. Prior JARVIS builds remain unchanged. Do not edit or replace Titan, Athere Mesh, ODIN, The Britt, Miss Vale Prime, QRA Sentinel, WAKE Engine/Omega, or any source system while integrating. An adapter may *call* an existing authorized API but cannot silently alter its controls or registration. Never expose internal or proprietary mechanisms outside the authenticated user surface. No AI-generated text may by itself authorize a destructive action.
+Preserve PRAXIS's existing functioning UI, command controls, local note data, and signing identity for future v0.3 upgrades. Previously retired application builds remain unchanged in their historical archive. Do not edit or replace Titan, Athere Mesh, ODIN, The Britt, Miss Vale Prime, QRA Sentinel, WAKE Engine/Omega, or any source system while integrating. An adapter may *call* an existing authorized API but cannot silently alter its controls or registration. Never expose internal or proprietary mechanisms outside the authenticated user surface. No AI-generated text may by itself authorize a destructive action.
 
 ## 2. Verified live evidence (read-only, 2026-10-15)
 

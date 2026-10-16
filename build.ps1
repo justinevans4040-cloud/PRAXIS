@@ -13,7 +13,7 @@ $env:PATH = (Join-Path $javaHome 'bin') + ';' + $env:PATH
 $stage = Join-Path $root 'build\stage'
 $classes = Join-Path $root 'build\classes'
 $dex = Join-Path $root 'build\dex'
-$apk = Join-Path $root 'PRAXIS-S24-v0.3.0.apk'
+$apk = Join-Path $root 'PRAXIS-S24-v0.4.0.apk'
 foreach ($item in @($tools,$androidJar,$javac,$keytool)) { if (!(Test-Path $item)) { throw "Missing Android build dependency: $item" } }
 foreach ($item in @($stage,$classes,$dex)) { New-Item -ItemType Directory -Path $item -Force | Out-Null }
 foreach ($item in @($stage,$classes,$dex)) { Get-ChildItem $item -Force | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue }
@@ -23,19 +23,23 @@ Write-Host 'GATE 1: Structural and security regression tests'
 if ($LASTEXITCODE -ne 0) { throw 'Structural tests failed' }
 & python (Join-Path $root 'tests\praxis_security.py')
 if ($LASTEXITCODE -ne 0) { throw 'Security tests failed' }
+& python (Join-Path $root 'tests\android\praxis_network_contract.py')
+if ($LASTEXITCODE -ne 0) { throw 'Android network contract failed' }
 
 Write-Host 'GATE 2: UI command and hostile-input smoke tests'
 & 'C:\Program Files\nodejs\node.exe' (Join-Path $root 'tests\praxis-smoke.cjs')
 if ($LASTEXITCODE -ne 0) { throw 'UI smoke tests failed' }
 
 Write-Host 'GATE 3: Compile Android Java'
-& $javac --release 8 -encoding UTF-8 -classpath $androidJar -d $classes (Join-Path $root 'app\src\main\java\com\forgefront\praxis\MainActivity.java')
+$javaSources = @(Get-ChildItem (Join-Path $root 'app\src\main\java') -Recurse -Filter '*.java' -File | Select-Object -ExpandProperty FullName)
+if ($javaSources.Count -lt 3) { throw 'Missing native PRAXIS gateway classes' }
+& $javac --release 8 -encoding UTF-8 -classpath $androidJar -d $classes @javaSources
 if ($LASTEXITCODE -ne 0) { throw 'Java compile failed' }
 
 Write-Host 'GATE 4: Resource + DEX generation'
 & (Join-Path $tools 'aapt2.exe') compile --dir (Join-Path $root 'app\src\main\res') -o (Join-Path $stage 'resources.zip')
 if ($LASTEXITCODE -ne 0) { throw 'Resource compile failed' }
-& (Join-Path $tools 'aapt2.exe') link -o (Join-Path $stage 'unsigned.apk') --manifest (Join-Path $root 'app\src\main\AndroidManifest.xml') -I $androidJar --auto-add-overlay -R (Join-Path $stage 'resources.zip') --min-sdk-version 26 --target-sdk-version 35 --version-code 3 --version-name 0.3.0
+& (Join-Path $tools 'aapt2.exe') link -o (Join-Path $stage 'unsigned.apk') --manifest (Join-Path $root 'app\src\main\AndroidManifest.xml') -I $androidJar --auto-add-overlay -R (Join-Path $stage 'resources.zip') --min-sdk-version 26 --target-sdk-version 35 --version-code 4 --version-name 0.4.0
 if ($LASTEXITCODE -ne 0) { throw 'Android resource link failed' }
 $compiled = @(Get-ChildItem $classes -Recurse -Filter '*.class' -File | Select-Object -ExpandProperty FullName)
 if ($compiled.Count -lt 2) { throw 'Java classes are missing' }
@@ -89,7 +93,7 @@ $badging = & (Join-Path $tools 'aapt.exe') dump badging $apk
 if ($LASTEXITCODE -ne 0) { throw 'APK manifest validation failed' }
 $badging | Select-Object -First 16
 if (-not ($badging | Select-String -Quiet "package: name='com.forgefront.praxis'")) { throw 'Wrong Android package ID' }
-if ($badging | Select-String -Quiet 'android.permission.INTERNET') { throw 'Unexpected INTERNET permission' }
+if (-not ($badging | Select-String -Quiet 'android.permission.INTERNET')) { throw 'Required INTERNET permission is missing' }
 if (-not ($badging | Select-String -Quiet "application-label:'PRAXIS'")) { throw 'Wrong launcher label' }
 & (Join-Path $tools 'zipalign.exe') -c -p 4 $apk
 if ($LASTEXITCODE -ne 0) { throw 'APK alignment recheck failed' }

@@ -1,0 +1,25 @@
+[Unit]
+Description=PRAXIS Private Intelligence Gateway (Loopback only, Tailnet HTTPS front end)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/storage/forgefront-vault/02_PROJECTS/PRAXIS_GATEWAY
+ExecStart=/usr/bin/node /mnt/storage/forgefront-vault/02_PROJECTS/PRAXIS_GATEWAY/src/start.mjs
+Environment=PRAXIS_TAILNET_PROXY_CONFIRMED=1
+Environment=PRAXIS_STATE_FILE=/mnt/storage/forgefront-vault/02_PROJECTS/PRAXIS_GATEWAY/state/identity.json
+Environment=PRAXIS_LOOPBACK_PORT=18904
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/mnt/storage/forgefront-vault/02_PROJECTS/PRAXIS_GATEWAY/state
+UMask=0077
+MemoryMax=600M
+TasksMax=48
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

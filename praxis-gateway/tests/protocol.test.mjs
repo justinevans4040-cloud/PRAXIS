@@ -38,3 +38,11 @@ test('gateway health reports only isolated service readiness', async()=>{
  assert.equal(health.json.data.status,'ready');
  assert.equal(Object.hasOwn(health.json.data,'ownerToken'),false);
 });
+
+test('route handler receives the exact request method and path for signature checks',async()=>{
+ let captured;
+ const route=protocolResponse({POST:{'/v1/chat':async req=>{captured=req;return {ok:true}}}});
+ const reply=await route({method:'POST',path:'/v1/chat',body:'{"x":1}',headers:{'content-type':'application/json'}});
+ assert.equal(reply.status,200);
+ assert.equal(captured.method,'POST');assert.equal(captured.path,'/v1/chat');
+});

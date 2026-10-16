@@ -39,6 +39,7 @@ import java.util.Locale;
 public final class MainActivity extends Activity implements RecognitionListener, TextToSpeech.OnInitListener {
     private static final int MIC_REQUEST = 310;
     private WebView web;
+    private GatewayClient gatewayClient;
     private SpeechRecognizer recognizer;
     private TextToSpeech speech;
     private boolean speechReady = false;
@@ -49,6 +50,7 @@ public final class MainActivity extends Activity implements RecognitionListener,
         getWindow().setStatusBarColor(Color.rgb(2, 12, 24));
         getWindow().setNavigationBarColor(Color.rgb(2, 12, 24));
         web = new WebView(this);
+        gatewayClient = new GatewayClient(this);
         // API 35+ draws underneath status/navigation bars; keep controls touchable.
         web.setOnApplyWindowInsetsListener((view, insets) -> {
             int left, top, right, bottom;
@@ -99,7 +101,7 @@ public final class MainActivity extends Activity implements RecognitionListener,
                     recognizer.cancel(); isListening = false;
                 }
                 TextView fallback = new TextView(MainActivity.this);
-                fallback.setText("PRAXIS display was interrupted. Close and reopen JARVIS to recover.");
+                fallback.setText("PRAXIS display was interrupted. Close and reopen PRAXIS to recover.");
                 fallback.setTextColor(Color.WHITE);
                 fallback.setBackgroundColor(Color.rgb(3,16,29));
                 fallback.setTextSize(18);
@@ -122,7 +124,7 @@ public final class MainActivity extends Activity implements RecognitionListener,
             String html = new String(output.toByteArray(), StandardCharsets.UTF_8);
             web.loadDataWithBaseURL("https://appassets.androidplatform.net/", html, "text/html", "UTF-8", null);
         } catch (Exception e) {
-            web.loadData("<h2>JARVIS app asset unavailable</h2>", "text/html", "UTF-8");
+            web.loadData("<h2>PRAXIS app asset unavailable</h2>", "text/html", "UTF-8");
             Log.e("PRAXIS", "Bundled asset missing", e);
         }
     }
@@ -130,7 +132,7 @@ public final class MainActivity extends Activity implements RecognitionListener,
     private void send(String method, String text) {
         if (!("onListening".equals(method) || "onProcessing".equals(method) ||
                 "onVoiceError".equals(method) || "onHeard".equals(method) ||
-                "onNativeAction".equals(method))) return;
+                "onNativeAction".equals(method) || "onGatewayResult".equals(method))) return;
         String safe = JSONObject.quote(text == null ? "" : text);
         runOnUiThread(() -> {
             if (web != null) web.evaluateJavascript(
@@ -201,6 +203,21 @@ public final class MainActivity extends Activity implements RecognitionListener,
 
     public final class NativeBridge {
         @JavascriptInterface public void listen() { runOnUiThread(() -> beginSpeech()); }
+        @JavascriptInterface public void gatewayPair() {
+            gatewayClient.pair(value -> send("onGatewayResult", value));
+        }
+        @JavascriptInterface public void gatewayPairStatus() {
+            gatewayClient.pairStatus(value -> send("onGatewayResult", value));
+        }
+        @JavascriptInterface public void gatewayCapabilities() {
+            gatewayClient.capabilities(value -> send("onGatewayResult", value));
+        }
+        @JavascriptInterface public void gatewayAgents() {
+            gatewayClient.agents(value -> send("onGatewayResult", value));
+        }
+        @JavascriptInterface public void gatewayChat(String message, String agentId) {
+            gatewayClient.chat(message, agentId, value -> send("onGatewayResult", value));
+        }
         @JavascriptInterface public void speak(String text) {
             runOnUiThread(() -> {
                 if (speechReady && text != null && speech != null) {
@@ -277,6 +294,7 @@ public final class MainActivity extends Activity implements RecognitionListener,
     @Override protected void onDestroy() {
         if (recognizer != null) { recognizer.destroy(); recognizer = null; }
         if (speech != null) { speech.stop(); speech.shutdown(); speech = null; }
+        if (gatewayClient != null) { gatewayClient.shutdown(); gatewayClient = null; }
         if (web != null) { web.removeJavascriptInterface("Native"); web.destroy(); web = null; }
         super.onDestroy();
     }

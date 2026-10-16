@@ -9,12 +9,12 @@ export function canonicalRequest({method,path,body,timestamp,nonce}) {
 }
 export function createAuthStore({file=null}={}){
  const data=file&&existsSync(file)?JSON.parse(readFileSync(file,'utf8')):{devices:[],pending:[]};
- const store={devices:new Map(data.devices||[]),pending:new Map(data.pending||[]),used:new Map(data.used||[]),file};
+ const store={devices:new Map(data.devices||[]),pending:new Map(data.pending||[]),completed:new Map(data.completed||[]),used:new Map(data.used||[]),file};
  store.save=()=>{
   if(!file)return;
   mkdirSync(dirname(file),{recursive:true,mode:0o700});
   const temp=file+'.partial-'+process.pid;
-  writeFileSync(temp,JSON.stringify({devices:[...store.devices],pending:[...store.pending],used:[...store.used]}),{mode:0o600,flag:'wx'});
+  writeFileSync(temp,JSON.stringify({devices:[...store.devices],pending:[...store.pending],completed:[...store.completed],used:[...store.used]}),{mode:0o600,flag:'wx'});
   chmodSync(temp,0o600);renameSync(temp,file);
  };
  return store;
@@ -44,6 +44,7 @@ export function approvePairing(challengeId,{localOwnerApproved=false,now=Date.no
  if(now>pending.expiresAt){store.pending.delete(challengeId);store.save();fail('PAIRING_EXPIRED')}
  if(localOwnerApproved!==true)fail('OWNER_APPROVAL_REQUIRED');
  store.pending.delete(challengeId);
+ store.completed.set(challengeId,{deviceId:pending.deviceId,expiresAt:now+300000});
  store.devices.set(pending.deviceId,{publicKey:pending.publicKey,revoked:false,pairedAt:now});
  store.save();
  return {deviceId:pending.deviceId,state:'PAIRED'};

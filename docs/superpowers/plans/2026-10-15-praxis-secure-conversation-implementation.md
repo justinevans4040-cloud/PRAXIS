@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Build in `C:\Users\justi\Documents\PRAXIS_Android_v0.3_2026-10-15`; keep JARVIS v0.1/v0.2, existing PRAXIS v0.3 APK, its `%LOCALAPPDATA%\ForgeFront\PraxisSigning` key, and its on-device notes intact.
+- Build in `C:\Users\justi\Documents\PRAXIS_Android_v0.3_2026-10-15`; keep predecessor builds separately archived, existing PRAXIS v0.3 APK, its `%LOCALAPPDATA%\ForgeFront\PraxisSigning` key, and its on-device notes intact.
 - On Ichabod use a **new** `/mnt/storage/forgefront-vault/02_PROJECTS/PRAXIS_GATEWAY` directory; do not modify Titan, Athere Mesh, ODIN, Redis, The Britt, Miss Vale Prime, Sentinel, or their units.
 - Follow the source authority chain, not model output. Titan `POST /api/chat?agent=` is advisory; `POST /api/commands` is execution and is **out of scope for Phase 1**.
 - Gateway binds to Tailscale only and presents a certificate valid for an Android-trusted hostname. If legitimate TLS provisioning is unavailable, stop at an unexposed offline test build; never use `TrustAll`, disabled hostname verification, HTTPS-to-HTTP downgrade, or a guessed URL.

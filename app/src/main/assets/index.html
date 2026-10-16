@@ -87,7 +87,7 @@ h1 .tri{font-weight:350}
 </style></head>
 <body><main class="app"><div class="glint" aria-hidden="true"></div>
 <div class="scroll" id="scroll">
-<header><div class="brand"><div class="eyebrow">WAKE SYSTEMS / INTELLIGENCE NEXUS</div><h1>PR<span class="tri">Λ</span>XIS</h1><div class="version">CONTROL DECK // v0.3</div></div><div class="core-status"><i></i> LOCAL CORE</div></header>
+<header><div class="brand"><div class="eyebrow">WAKE SYSTEMS / INTELLIGENCE NEXUS</div><h1>PR<span class="tri">Λ</span>XIS</h1><div class="version">CONTROL DECK // v0.4</div></div><div class="core-status"><i></i> LOCAL CORE</div></header>
 <section class="view active" data-view="home" id="view-home">
 <div class="hero">
 <svg class="hero-landscape" viewBox="0 0 390 240" preserveAspectRatio="none" aria-hidden="true">
@@ -103,8 +103,8 @@ h1 .tri{font-weight:350}
 <button class="core-orb" id="mic" aria-label="Activate PRAXIS voice recognition">
 <svg class="insignia" viewBox="0 0 64 58" aria-hidden="true"><path d="M31 4 58 51H6Z"/><circle cx="32" cy="35" r="13"/><path d="M31 4 32 35M6 51 32 35M58 51 32 35"/></svg><small>ACTIVATE</small></button></div>
 <div class="hero-label" id="voice-status" aria-live="polite">TAP TO ACTIVATE VOICE</div></div>
-<div class="motto"><strong>Intelligence into action.</strong><p>Local controls available · Ichabod AI not connected</p></div>
-<div class="telemetry"><div class="tile"><div class="label">BATTERY</div><div class="number" id="battery">N/A</div><div class="sub">LOCAL DEVICE</div></div><div class="tile"><div class="label">DEVICE</div><div class="number" id="device">ANDROID</div><div class="sub" id="android-version">LOCAL STATUS</div></div><div class="tile"><div class="label">ICHABOD AI</div><div class="number red">OFFLINE</div><div class="sub">NOT CONNECTED</div></div></div>
+<div class="motto"><strong>Intelligence into action.</strong><p id="motto-status">Local controls available · Ichabod AI not connected</p></div>
+<div class="telemetry"><div class="tile"><div class="label">BATTERY</div><div class="number" id="battery">N/A</div><div class="sub">LOCAL DEVICE</div></div><div class="tile"><div class="label">DEVICE</div><div class="number" id="device">ANDROID</div><div class="sub" id="android-version">LOCAL STATUS</div></div><div class="tile"><div class="label">ICHABOD AI</div><div class="number red" id="ai-status">OFFLINE</div><div class="sub" id="ai-sub">NOT CONNECTED</div></div></div>
 <div class="response glass"><div class="emblem">ᛟ</div><div><div class="speaker">PRAXIS · <span id="clock">--:--</span></div><div class="latest" id="latest">Local interface active. AI SERVICE NOT CONNECTED.</div></div></div>
 <div class="quick">
 <button type="button" data-command="status"><span class="ico">⌁</span><span class="title">System<br>Status</span></button>
@@ -112,10 +112,10 @@ h1 .tri{font-weight:350}
 <button type="button" data-go="notes"><span class="ico">▤</span><span class="title">My Saved<br>Notes</span></button>
 <button type="button" data-command="set timer for 5 minutes"><span class="ico">◷</span><span class="title">Five-Minute<br>Timer</span></button>
 </div></section>
-<section class="view" data-view="devices" id="view-devices"><h2 class="panel-title">DEVICE STATUS</h2><p class="panel-sub">Live information from Android. No simulated remote connectivity.</p><div class="line"></div><div class="glass tile">MODEL <strong id="device-detail">ANDROID</strong></div><div class="glass tile" style="margin-top:8px">BATTERY <strong id="battery-detail">N/A</strong></div><div class="glass tile" style="margin-top:8px">ANDROID <strong id="os-detail">UNKNOWN</strong></div><div class="glass tile" style="margin-top:8px">ICHABOD AI <strong style="color:var(--red)">NOT CONNECTED</strong></div><div class="action-list"><button data-command="status">Run local diagnostics</button><button data-command="open settings">Open Android settings</button></div></section>
+<section class="view" data-view="devices" id="view-devices"><h2 class="panel-title">DEVICE STATUS</h2><p class="panel-sub">Live information from Android. No simulated remote connectivity.</p><div class="line"></div><div class="glass tile">MODEL <strong id="device-detail">ANDROID</strong></div><div class="glass tile" style="margin-top:8px">BATTERY <strong id="battery-detail">N/A</strong></div><div class="glass tile" style="margin-top:8px">ANDROID <strong id="os-detail">UNKNOWN</strong></div><div class="glass tile" style="margin-top:8px">ICHABOD AI <strong id="remote-device-status" style="color:var(--red)">NOT CONNECTED</strong></div><div class="action-list"><button data-command="status">Run local diagnostics</button><button data-command="open settings">Open Android settings</button></div></section>
 <section class="view" data-view="notes" id="view-notes"><h2 class="panel-title">PERSONAL NOTES</h2><p class="panel-sub">Saved locally to this app. You control each entry. Uninstalling erases its local storage unless you export.</p><textarea id="note-input" class="note-editor" maxlength="500" aria-label="Write a note" placeholder="Write a thought, instruction, or idea…"></textarea><div class="action-row"><button id="save-note">SAVE NOTE</button><button id="export-notes">SHARE / EXPORT</button></div><div class="notes-list" id="notes-list"></div></section>
 <section class="view" data-view="tools" id="view-tools"><h2 class="panel-title">TOOLS & COMMANDS</h2><p class="panel-sub">Real on-device operations only. Commands requiring remote AI are unavailable until a backend is securely connected.</p><div class="action-list"><button data-command="status">System diagnostics</button><button data-command="battery">Battery report</button><button data-command="time">Current time</button><button data-command="date">Today's date</button><button data-command="set timer for 5 minutes">Launch five-minute timer</button><button data-command="open settings">Android settings</button><button data-command="search for PRAXIS assistant">Search the web using your browser</button><button data-go="notes">Manage local notes</button></div><h3 style="font-weight:400">RECENT COMMANDS</h3><div class="history glass" id="console" aria-label="Conversation transcript"></div></section>
-<section class="view" data-view="settings" id="view-settings"><h2 class="panel-title">PRAXIS SETTINGS</h2><p class="panel-sub">Local-first, voice activated only by touch, no passive microphone recording.</p><div class="glass"><label class="setting"><span>Spoken replies</span><input id="setting-voice" type="checkbox" checked></label><label class="setting"><span>Animated core</span><input id="setting-motion" type="checkbox" checked></label><div class="setting"><span>AI SERVICE</span><strong style="color:var(--red)">NOT CONNECTED</strong></div></div><div class="action-list"><button id="clear-history">Clear local conversation history</button><button data-command="open settings">Android device settings</button><button data-go="notes">Manage or export my notes</button></div><div class="line"></div><p class="panel-sub">PRAXIS // CONTROL DECK v0.3 · WAKE SYSTEMS<br>Reconstructed standalone Android application. ODIN, Titan, AetherMesh, and other systems remain untouched.</p></section>
+<section class="view" data-view="settings" id="view-settings"><h2 class="panel-title">PRAXIS SETTINGS</h2><p class="panel-sub">Local-first, voice activated only by touch, no passive microphone recording.</p><div class="glass"><label class="setting"><span>Spoken replies</span><input id="setting-voice" type="checkbox" checked></label><label class="setting"><span>Animated core</span><input id="setting-motion" type="checkbox" checked></label><div class="setting"><span>AI SERVICE</span><strong id="gateway-state" style="color:var(--red)">NOT CONNECTED</strong></div></div><div class="action-list"><button id="pair-device">PAIR DEVICE</button><button id="check-pairing">CHECK PAIRING</button><button id="refresh-gateway">CHECK AI CONNECTION</button><label class="setting">Assistant source <select id="agent-select" aria-label="Assistant source"><option value="">Local AI on Ichabod</option></select></label><button id="clear-history">Clear local conversation history</button><button data-command="open settings">Android device settings</button><button data-go="notes">Manage or export my notes</button></div><div class="line"></div><p class="panel-sub">PRAXIS // CONTROL DECK v0.4 · WAKE SYSTEMS<br>Reconstructed standalone Android application. ODIN, Titan, AetherMesh, and other systems remain untouched.</p></section>
 </div>
 <form class="composer" id="chat"><input id="command" type="text" maxlength="600" autocomplete="off" aria-label="Type a PRAXIS command" placeholder="Type a command to PRAXIS…"><button type="submit" class="send" aria-label="Send command">➤</button></form>
 <nav class="nav" aria-label="Primary navigation">
@@ -126,6 +126,7 @@ h1 .tri{font-weight:350}
 'use strict';
 const $=id=>document.getElementById(id);
 const native=window.Native||null;
+let gatewayConnected=false;
 let notes=[],history=[],editing=null,voiceEnabled=true;
 const safeStore=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}};
 const safeLoad=(key,fallback)=>{try{const item=JSON.parse(localStorage.getItem(key));return item===null?fallback:item}catch(e){return fallback}};
@@ -231,8 +232,8 @@ function run(raw){
  if(text.length>600){say('Command too long. Limit is 600 characters.');return}
  add('YOU',text);
  const s=text.toLowerCase().replace(/[.!?]+$/,'').trim();let m;
- if(/^(help|commands|what can you do)$/.test(s)){say('You can check the device and battery, get the date or time, save and manage notes, launch timers, open settings, or search in your browser. Ichabod AI is not connected.');}
- else if(/^(status|system status|system report|check systems|diagnostics)$/.test(s)){const d=updateDevice();say('Local Android device: '+(d.model||'unknown')+'. Battery: '+(d.battery>=0?d.battery+' percent':'unavailable')+'. AI SERVICE NOT CONNECTED.');openView('devices');}
+ if(/^(help|commands|what can you do)$/.test(s)){say('You can check the device and battery, get the date or time, save and manage notes, launch timers, open settings, or search in your browser. '+(gatewayConnected?'Authenticated Ichabod intelligence is also available.':'Connect Ichabod AI in Settings to use remote intelligence.'));}
+ else if(/^(status|system status|system report|check systems|diagnostics)$/.test(s)){const d=updateDevice();say('Local Android device: '+(d.model||'unknown')+'. Battery: '+(d.battery>=0?d.battery+' percent':'unavailable')+'. Ichabod gateway '+(gatewayConnected?'authenticated and connected.':'not connected.'));openView('devices');}
  else if(/\b(battery|charge)\b/.test(s)){const d=updateDevice();say(d.battery>=0?'Battery is at '+d.battery+' percent.':'Battery reporting is unavailable.')}
  else if(/^(time|what time is it|current time)$/.test(s)){say('The time is '+new Date().toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})+'.')}
  else if(/^(date|today|what day is it|current date)$/.test(s)){say('Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'.')}
@@ -247,15 +248,70 @@ function run(raw){
  }
  else if(/^(open settings|android settings|device settings)$/.test(s)){if(native){native.openSettings();add('PRAXIS','Requesting Android settings.');}else say('Android settings are only available in the installed app.')}
  else if((m=text.match(/^(?:search (?:the web )?for|google)\s+(.+)$/i))){if(native){native.searchWeb(m[1]);add('PRAXIS','Requesting external browser search.');}else say('External browser launch requires Android.')}
- else if(/^(who are you|what are you|about praxis)$/.test(s)){say('I am PRAXIS, a local-first intelligence interface from WAKE Systems. My remote Ichabod AI service is not connected.');}
- else{say('AI SERVICE NOT CONNECTED. That request needs a verified intelligence backend. Try help for local commands.');}
+ else if(/^(who are you|what are you|about praxis)$/.test(s)){say('I am PRAXIS, a local-first intelligence interface from WAKE Systems. My authenticated Ichabod gateway is '+(gatewayConnected?'connected.':'not connected.'));}
+ else if(gatewayConnected&&native&&typeof native.gatewayChat==='function'){
+   add('PRAXIS','Consulting authenticated intelligence…');
+   native.gatewayChat(text,$('agent-select').value||'');
+  }
+ else{say('AI SERVICE NOT CONNECTED. Open Settings and pair the phone to Ichabod.');}
+}
+function setGatewayConnected(connected, detail){
+ gatewayConnected=Boolean(connected);
+ $('ai-status').textContent=connected?'ONLINE':'OFFLINE';
+ $('ai-status').classList.toggle('red',!connected);
+ $('ai-sub').textContent=connected?'GATEWAY LINK':'NOT CONNECTED';
+ $('motto-status').textContent=connected?'Native controls · Authenticated Ichabod gateway':'Local controls available · Ichabod AI not connected';
+ $('remote-device-status').textContent=connected?'GATEWAY CONNECTED':'NOT CONNECTED';
+ $('gateway-state').textContent=connected?'CONNECTED':'NOT CONNECTED';
+ $('gateway-state').style.color=connected?'var(--green)':'var(--red)';
+ if(detail)add('PRAXIS',detail);
+}
+function onGatewayResult(raw){
+ let packet;
+ try{packet=JSON.parse(raw)}catch{add('PRAXIS','Invalid gateway response.');return}
+ const op=packet.operation,res=packet.response||{};
+ const msg=res.error&&res.error.code?res.error.code.replaceAll('_',' '):'Gateway request failed';
+ if(op==='pair'){
+  if(res.ok){setGatewayConnected(false,'Pairing requested. Approve this device from your trusted Ichabod owner terminal, then tap CHECK PAIRING.');}
+  else add('PRAXIS','Pairing: '+msg);
+ }else if(op==='pair_status'){
+  if(res.ok&&res.data&&res.data.state==='PAIRED'){
+   add('PRAXIS','Device approved. Verifying signed connection.');
+   if(native&&native.gatewayCapabilities)native.gatewayCapabilities();
+  }else add('PRAXIS',res.ok?'Pairing still awaiting owner confirmation.':'Pairing: '+msg);
+ }else if(op==='capabilities'){
+  if(res.ok){
+   const caps=Array.isArray(res.data&&res.data.capabilities)?res.data.capabilities:[];
+   const localReady=caps.some(c=>c&&c.id==='ollama.chat'&&c.status==='AVAILABLE');
+   const titanReady=caps.some(c=>c&&c.id==='titan.chat'&&c.status==='AVAILABLE');
+   setGatewayConnected(localReady||titanReady,(localReady||titanReady)?'Authenticated Ichabod intelligence available.':'Ichabod gateway reachable, but no authenticated AI source is available.');
+   if(titanReady&&native&&native.gatewayAgents)native.gatewayAgents();
+  }else setGatewayConnected(false,'Ichabod: '+msg);
+ }else if(op==='agents'){
+  const list=$('agent-select');
+  while(list.options.length>1)list.remove(1);
+  if(res.ok&&Array.isArray(res.data&&res.data.agents)){
+   res.data.agents.forEach(agent=>{
+    if(typeof agent!=='string'||agent.length>70)return;
+    const opt=document.createElement('option');opt.value=agent;opt.textContent=agent;list.appendChild(opt);
+   });
+  }
+ }else if(op==='chat'){
+  if(res.ok&&res.data&&typeof res.data.message==='string'){
+   say(res.data.message);
+  }else{
+   add('PRAXIS','AI request: '+msg);
+   if(['NETWORK UNAVAILABLE','NOT PAIRED','REVOKED','EXPIRED','AUTH REQUIRED'].includes(msg))setGatewayConnected(false);
+  }
+ }
 }
 window.PRAXIS={
  onListening:()=>{$('mic').classList.add('listening');$('voice-status').textContent='LISTENING · SPEAK NOW'},
  onProcessing:()=>{$('voice-status').textContent='PROCESSING SPEECH'},
  onHeard:(text)=>{$('mic').classList.remove('listening');$('voice-status').textContent='TAP TO ACTIVATE VOICE';run(text)},
  onVoiceError:(text)=>{$('mic').classList.remove('listening');$('voice-status').textContent='VOICE UNAVAILABLE';add('PRAXIS',text)},
- onNativeAction:(text)=>add('PRAXIS',text)
+ onNativeAction:(text)=>add('PRAXIS',text),
+ onGatewayResult:(text)=>onGatewayResult(text)
 };
 function onActivate(){
  if(native){try{native.listen()}catch(e){window.PRAXIS.onVoiceError('Microphone is unavailable.')}}
@@ -269,8 +325,12 @@ $('save-note').addEventListener('click',()=>saveNote($('note-input').value));
 $('export-notes').addEventListener('click',exportNotes);
 $('setting-voice').addEventListener('change',e=>{voiceEnabled=e.target.checked;safeStore('praxis.voice.v1',voiceEnabled)});
 $('setting-motion').addEventListener('change',e=>setMotion(e.target.checked));
+$('pair-device').addEventListener('click',()=>{if(native&&native.gatewayPair)native.gatewayPair();else add('PRAXIS','Pairing requires the installed Android app.');});
+$('check-pairing').addEventListener('click',()=>{if(native&&native.gatewayPairStatus)native.gatewayPairStatus();else add('PRAXIS','Pairing requires Android.');});
+$('refresh-gateway').addEventListener('click',()=>{if(native&&native.gatewayCapabilities)native.gatewayCapabilities();else add('PRAXIS','Gateway checks require Android.');});
 $('clear-history').addEventListener('click',()=>{history=[];safeStore('praxis.history.v1',history);renderHistory();$('latest').textContent='Local conversation cleared.'});
 function tick(){$('clock').textContent=new Date().toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}
 tick();updateDevice();renderNotes();renderHistory();setInterval(tick,30000);setInterval(updateDevice,60000);
+if(native&&typeof native.gatewayCapabilities==='function')native.gatewayCapabilities();
 })();
 </script></body></html>

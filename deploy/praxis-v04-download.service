@@ -1,13 +1,12 @@
 [Unit]
-Description=JARVIS Android Recovery v0.2 (restricted Tailscale artifact delivery)
+Description=PRAXIS Android v0.4 Private Tailnet Release Downloads
 After=network-online.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 -I /mnt/storage/forgefront-vault/02_PROJECTS/JARVIS_ANDROID_RECOVERY/jarvis_download_server.py
+ExecStart=/usr/bin/python3 -I /mnt/storage/forgefront-vault/02_PROJECTS/PRAXIS_RELEASE_V04/praxis_v04_download.py
 Restart=on-failure
 RestartSec=10
-TimeoutStopSec=5
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=read-only

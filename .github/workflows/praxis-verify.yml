@@ -1,0 +1,34 @@
+name: PRAXIS source verification
+on:
+  push:
+    branches: [main, praxis-integration-v04]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gateway-and-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gateway, identity, advisory adapter, and protocol tests
+        run: node --test
+      - name: Android structural and security contract tests
+        run: |
+          python tests/praxis_acceptance.py
+          python tests/praxis_security.py
+          python tests/android/praxis_network_contract.py
+          python tests/download-gate-v04.py
+      - name: Reject checked-in binary and sensitive runtime artifacts
+        shell: bash
+        run: |
+          test ! -e .env
+          ! find . -not -path './.git/*' -type f \( -name '*.keystore' -o -name '*.p12' -o -name '*.pfx' -o -name '*.pem' -o -name '*.apk' \) | grep .
+          test -e app/src/main/res/drawable/ic_praxis.xml

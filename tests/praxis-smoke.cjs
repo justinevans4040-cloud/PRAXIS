@@ -44,7 +44,7 @@ const asset=path.resolve(__dirname,'../app/src/main/assets/index.html');
    await page.click('[data-go="tools"]');
    assert.equal(await page.$eval('[data-view="tools"]',e=>e.classList.contains('active')),true);checks++;
    await page.type('#command','status');await page.click('#chat .send');
-   assert.ok((await page.$eval('#latest',e=>e.textContent)).includes('NOT CONNECTED'));checks++;
+   assert.ok(/not connected/i.test(await page.$eval('#latest',e=>e.textContent)));checks++;
    await page.click('[data-go="home"]');
    await page.click('#mic');assert.ok((await page.$eval('#voice-status',e=>e.textContent)).includes('TAP TO ACTIVATE'));checks++;
    await page.click('[data-go="settings"]');
